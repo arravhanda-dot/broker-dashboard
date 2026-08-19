@@ -71,6 +71,35 @@ npm start               # builds the client, then serves everything on :4000
 The SQLite file lives at `server/data/broker-intelligence.sqlite3`
 (gitignored) and is created automatically on first run.
 
+## Deploying (Render)
+
+The repo includes a `Dockerfile` (multi-stage: builds the client, then
+runs the server, which serves both API and static client on one port)
+and a `render.yaml` Blueprint.
+
+1. Push this repo to GitHub (already done if you're reading this from
+   the repo).
+2. In the Render dashboard: **New → Blueprint**, connect the repo. Render
+   reads `render.yaml` and provisions the service automatically —
+   nothing to fill in.
+3. First deploy takes a few minutes (Docker build). Once live, Render
+   gives you a `https://<service-name>.onrender.com` URL.
+
+By default the service runs on Render's **free** plan with no persistent
+disk — the SQLite file lives on ephemeral storage, so it resets on every
+redeploy/restart (the seeded demo dataset always comes back; real
+uploads don't survive a restart). To keep uploaded data across restarts,
+upgrade the service to a paid plan and uncomment the `disk:` block in
+`render.yaml`, which mounts a persistent volume at `/var/data`.
+
+To run the same Docker image anywhere else (Railway, Fly.io, a VPS, your
+own machine):
+
+```bash
+docker build -t broker-intelligence .
+docker run -p 4000:4000 -v broker-data:/var/data broker-intelligence
+```
+
 ## Known limitations / next steps
 
 - **Legacy `.xls`**: the sandboxed build environment this was built in

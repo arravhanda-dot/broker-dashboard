@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: broker-intelligence
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: PORT
+        value: "4000"
+    # No persistent disk on the free plan — the SQLite file lives on
+    # ephemeral storage, so uploaded data is lost on redeploy/restart
+    # (the seeded demo dataset always comes back). To keep real uploads
+    # across restarts, upgrade this service to a paid plan and uncomment:
+    # disk:
+    #   name: broker-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
