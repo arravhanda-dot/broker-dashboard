@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.45;
+  color: #E7ECF3;
+  background: #0B0E14;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #5B9DFF; text-decoration: none; }
+a:hover { color: #8FBCFF; text-decoration: underline; text-underline-offset: 3px; }
+input, button, select { font-family: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+table { border-collapse: collapse; }
+
+@keyframes peUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes peFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes peGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+@keyframes peRise { from { opacity: 0; transform: translateY(16px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes peSheen { from { opacity: 0; transform: translateX(-30%); } to { opacity: 1; transform: none; } }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #313A4E; border-radius: 9999px; border: 3px solid transparent; background-clip: content-box; }
+::selection { background: rgba(61,212,167,0.25); }
+
+/* ---- design tokens (see design_handoff_broker_intelligence/README.md) ---- */
+:root {
+  --bg: #0B0E14;
+  --surface: #10151F;
+  --card: #1C2230;
+  --border: #252C3A;
+  --border-em: #313A4E;
+  --text: #E7ECF3;
+  --muted: #9AA6B8;
+  --faint: #5E6A7E;
+  --accent: #3DD4A7;
+  --accent-dark: #1E6B57;
+  --accent-text: #06130F;
+  --blue: #5B9DFF;
+  --blue-hover: #8FBCFF;
+  --danger: #FF5C6C;
+  --s1: #3DD4A7; --s2: #5B9DFF; --s3: #F5B458; --s4: #A78BFA; --s5: #2DD4BF; --s6: #F472B6;
+}
+
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.card {
+  background: linear-gradient(180deg, rgba(26,32,44,0.66), rgba(18,23,31,0.72));
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabnum { font-variant-numeric: tabular-nums; }
